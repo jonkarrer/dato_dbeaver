@@ -1,0 +1,26 @@
+SELECT * FROM fmp.main.actively_trading at2;
+SELECT * FROM fmp.main.commodity_symbols cs;
+SELECT * FROM fmp.main.companies cs;
+
+SELECT * FROM fmp.main.bank_intrest_rate_on_cc_plans birocp;
+SELECT * FROM fmp.main.consumer_sentiment cs2;
+SELECT * FROM fmp.main.cpi;
+SELECT * FROM fmp.main.durable_goods dg;
+SELECT * FROM fmp.main.fifteen_year_mortgage_rate fymr;
+SELECT * FROM fmp.main.gdp;
+SELECT * FROM fmp.main.industrial_production_index ipi;
+SELECT * FROM fmp.main.inflation;
+SELECT * FROM fmp.main.inflation_rate ir;
+SELECT * FROM fmp.main.initial_claims ic;
+SELECT * FROM fmp.main.new_housing_units nhu;
+SELECT * FROM fmp.main.potential_gdp pg;
+SELECT * FROM fmp.main.real_gdp;
+SELECT * FROM fmp.main.real_gdp_per_capita rgpc;
+SELECT * FROM fmp.main.retail_money_funds rmf;
+SELECT * FROM fmp.main.retail_sales rs;
+SELECT * FROM fmp.main.smoothed_recession_probabilities srp;
+SELECT * FROM fmp.main.thirty_year_mortgage_rate tymr;
+SELECT * FROM fmp.main.three_month_rates_and_yields_certs_of_deposit tmraycod;
+SELECT * FROM fmp.main.treasury_rates tr;
+SELECT * FROM fmp.main.unemployment_rate tr;
+SELECT * FROM fmp.main.vehicle_sales vs;

@@ -1,0 +1,3 @@
+select fi.id, co.id, fi.fiscal_year, fi.fiscal_period, fi.timeframe, fi.real_start_date, fi.real_end_date
+from polygonfinancial_filings fi
+inner join dato_dev.lookup.company co on fi.company_name = co.name; 

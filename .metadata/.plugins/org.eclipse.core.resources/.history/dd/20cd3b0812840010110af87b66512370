@@ -1,0 +1,7 @@
+drop table if exists dato_dev.indices.ticker;
+create table dato_dev.indices.ticker (
+	id serial primary key,
+	symbol varchar(20) not null,
+	name varchar(300) not null,
+	is_active bool not null
+);

@@ -1,0 +1,10 @@
+create schema if not exists stock;
+create schema if not exists otc;
+create schema if not exists forex;
+create schema if not exists crypto;
+create schema if not exists indices;
+create schema if not exists commodities;
+create schema if not exists analytics;
+create schema if not exists lookup;
+create schema if not exists economic;
+create schema if not exists financial;

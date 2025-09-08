@@ -1,0 +1,90 @@
+drop table if exists dato_dev.financial.filing;
+create table dato_dev.financial.filing (
+	id uuid primary key default uuid_generate_v4(),
+	company_id integer,
+	company_name varchar(100),
+	fiscal_year char(4) not null,
+	fiscal_period varchar(5) not null,
+	timeframe varchar(10) not null,
+	start_date date not null,
+	end_date date not null,
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+
+drop table if exists dato_dev.financial.ticker;
+create table dato_dev.financial.ticker (
+	filing_id uuid references dato_dev.financial.filing(id),
+	symbol varchar(10) not null
+);
+
+drop table if exists dato_dev.financial.comprehensive_income_items;
+create table dato_dev.financial.comprehensive_income_items (
+	id uuid primary key default uuid_generate_v4(),
+	filing_id uuid references dato_dev.financial.filing(id),
+	line_item_key varchar(100) not null,
+	value real not null,
+	currency_code char(3) references dato_dev.lookup.currency(code),
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+
+drop table if exists dato_dev.financial.income_statement_items;
+create table dato_dev.financial.income_statement_items (
+	id uuid primary key default uuid_generate_v4(),
+	filing_id uuid references dato_dev.financial.filing(id),
+	line_item_key varchar(100) not null,
+	value real not null,
+	unit varchar(20) not null,
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+--insert into postgres_db.financial.income_statement_items (filing_id, line_item_key, value, unit) select filing_id, line_item_key, value, unit from income_statement_items;
+
+drop table if exists dato_dev.financial.cash_flow_items;
+create table dato_dev.financial.cash_flow_items (
+	id uuid primary key default uuid_generate_v4(),
+	filing_id uuid references dato_dev.financial.filing(id),
+	line_item_key varchar(100) not null,
+	value real not null,
+	unit varchar(20) not null,
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+--insert into postgres_db.financial.cash_flow_items (filing_id, line_item_key, value, unit) select filing_id, line_item_key, value, unit from cash_flow_items;
+
+drop table if exists dato_dev.financial.balance_sheet_items;
+create table dato_dev.financial.balance_sheet_items (
+	id uuid primary key default uuid_generate_v4(),
+	filing_id uuid references dato_dev.financial.filing(id),
+	line_item_key varchar(100) not null,
+	value real not null,
+	unit varchar(20) not null,
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+--insert into postgres_db.financial.balance_sheet_items (filing_id, line_item_key, value, unit) select filing_id, line_item_key, value, unit from balance_sheet_items;
+
+drop table if exists dato_dev.financial.dividend;
+create table dato_dev.financial.dividend (
+	id uuid primary key default uuid_generate_v4(),
+	company_id integer references lookup.company(id),
+	cash_amount real not null,
+	declare_date date,
+	ex_dividend_date date,
+	pay_date date,
+	record_date date,
+	type varchar(50),
+	frequency int,
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+--insert into postgres_db.financial.dividend (company_id, cash_amount, declare_date, ex_dividend_date, pay_date, record_date, type, frequency)
+--select com.id, div.cash_amount, div.declaration_date, div.ex_dividend_date, div.pay_date, div.record_date, div.dividend_type, div.frequency
+--from dividends div
+--inner join postgres_db.lookup.company com on div.ticker = com.ticker;
+
+drop table if exists dato_dev.financial.short_interest;
+create table dato_dev.financial.short_interest (
+	id uuid primary key default uuid_generate_v4(),
+	company_id integer references dato_dev.lookup.company(id),
+	settlement_date date not null,
+	short_interest bigint not null,
+	avg_daily_volume bigint not null,
+	days_to_cover decimal(10,2),
+	created_at timestamp default CURRENT_TIMESTAMP
+);

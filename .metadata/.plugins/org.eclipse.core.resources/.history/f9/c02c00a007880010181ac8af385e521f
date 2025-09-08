@@ -1,0 +1,72 @@
+-- Country
+drop table dato_dev.lookup.country;
+create table if not exists lookup.country (
+	code varchar(5) primary key
+);
+--insert into postgres_db.lookup.country (code) select country from countries;
+
+-- Currency
+drop table dato_dev.lookup.currency;
+create table if not exists lookup.currency(
+	code varchar(5) primary key,
+	name varchar(50) not null
+);
+--insert into postgres_db.lookup.currency (code, name) select distinct fromCurrency, fromName from forex_pairs;
+
+-- Market
+drop table if exists dato_dev.lookup.market;
+create table dato_dev.lookup.market(
+	code varchar(10) primary key,
+	name varchar(20) not null
+);
+insert into dato_dev.lookup.market (code, name) values
+('OTC', 'Over The Counter'),
+('CRYPTO', 'Crypto Currencies'),
+('STOCKS', 'Stock Market'),
+('FX', 'Foreign Exchange'),
+('COM', 'Commodities'),
+('INDEX', 'Indicies');
+
+-- Sector
+drop table if exists dato_dev.lookup.sector;
+create table dato_dev.lookup.sector(
+	code char(3) primary key,
+	name varchar(50) not null
+);
+insert into dato_dev.lookup.sector (code, name) values
+('BMA', 'Basic Materials'),
+('COM','Communication Services'),
+('CCY', 'Consumer Cyclical'),
+('CDE', 'Consumer Defensive'),
+('ENG', 'Energy'),
+('FIN', 'Financial Services'),
+('HEA', 'Healthcare'),
+('IND', 'Industrials'),
+('RET', 'Real Estate'),
+('TEC', 'Technology'),
+('UTI', 'Utilities');
+
+-- Industry
+drop table if exists dato_dev.lookup.industry;
+create table dato_dev.lookup.industry(
+	id serial primary key,
+	name varchar(50) not null
+);
+
+-- Company
+drop table if exists dato_dev.lookup.company;
+create table dato_dev.lookup.company(
+	id serial primary key,
+	name varchar(300) not null,
+	market_cap real default 1.0,
+	list_date DATE,
+	ticker varchar(20),
+	address_state char(2),
+	employees integer default 1.0,
+	market_code varchar(10) references lookup.market(code),
+	currency_code varchar(5) references lookup.currency(code)
+);
+-- insert into postgres_db.lookup.company (name, market_cap, list_date, address_state, market_code, currency_code, ticker, employees) select name, market_cap, list_date, address_state, UPPER( market), UPPER(currency_name), ticker_root, total_employees from overviews;
+
+-- Events
+DROP TABLE IF EXISTS dato_dev.lookup.event;

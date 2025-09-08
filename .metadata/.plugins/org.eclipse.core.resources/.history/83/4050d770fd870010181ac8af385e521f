@@ -1,0 +1,28 @@
+drop table if exists dato_dev.financial.filing;
+create table dato_dev.financial.filing (
+	id uuid primary key default uuid_generate_v4(),
+	company_id integer,
+	company_name varchar(100),
+	fiscal_year char(4) not null,
+	fiscal_period varchar(5) not null,
+	timeframe varchar(10) not null,
+	start_date date not null,
+	end_date date not null,
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+
+drop table if exists dato_dev.financial.comprehensive_income_items;
+create table dato_dev.financial.comprehensive_income_items (
+	id uuid primary key default uuid_generate_v4(),
+	filing_id uuid references dato_dev.financial.filing(id),
+	line_item_key varchar(100) not null,
+	value real not null,
+	currency_code char(3) references dato_dev.lookup.currency(code),
+	created_at timestamp default CURRENT_TIMESTAMP
+);
+
+drop table if exists dato_dev.financial.ticker;
+create table dato_dev.financial.ticker (
+	filing_id uuid references dato_dev.financial.filing(id),
+	symbol varchar(10) not null
+);

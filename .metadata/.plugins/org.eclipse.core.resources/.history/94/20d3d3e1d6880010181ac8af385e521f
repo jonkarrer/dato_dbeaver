@@ -1,0 +1,90 @@
+-- Country
+drop table if exists dato.lookup.country;
+create table lookup.country (
+	code text primary key
+);
+--insert into postgres_db.lookup.country (code) select country from countries;
+
+-- Currency
+drop table if exists dato.lookup.currency;
+create table dato.lookup.currency(
+	code text primary key,
+	name text not null
+);
+--insert into postgres_db.lookup.currency (code, name) select distinct fromCurrency, fromName from forex_pairs;
+
+-- Market
+drop table if exists dato.lookup.market;
+create table dato.lookup.market(
+	code varchar(10) primary key,
+	name varchar(20) not null
+);
+insert into dato.lookup.market (code, name) values
+('OTC', 'Over The Counter'),
+('CRYPTO', 'Crypto Currencies'),
+('STOCKS', 'Stock Market'),
+('FX', 'Foreign Exchange'),
+('COM', 'Commodities'),
+('INDEX', 'Indicies');
+
+-- Sector
+drop table if exists dato.lookup.sector;
+create table dato.lookup.sector(
+	code char(3) primary key,
+	name varchar(50) not null
+);
+insert into dato.lookup.sector (code, name) values
+('BMA', 'Basic Materials'),
+('COM','Communication Services'),
+('CCY', 'Consumer Cyclical'),
+('CDE', 'Consumer Defensive'),
+('ENG', 'Energy'),
+('FIN', 'Financial Services'),
+('HEA', 'Healthcare'),
+('IND', 'Industrials'),
+('RET', 'Real Estate'),
+('TEC', 'Technology'),
+('UTI', 'Utilities');
+
+-- Industry
+drop table if exists dato.lookup.industry;
+create table dato.lookup.industry(
+	id serial primary key,
+	name varchar(50) not null
+);
+
+-- Company
+drop table if exists dato.lookup.company;
+create table dato.lookup.company (
+	id serial primary key,
+	name varchar(300) not null,
+	market_cap real default 1.0,
+	list_date DATE,
+	ticker varchar(20),
+	address_state char(2),
+	employees integer default 1.0,
+	market_code varchar(10) references lookup.market(code),
+	currency_code varchar(5) references lookup.currency(code)
+);
+-- insert into postgres_db.lookup.company (name, market_cap, list_date, address_state, market_code, currency_code, ticker, employees) select name, market_cap, list_date, address_state, UPPER( market), UPPER(currency_name), ticker_root, total_employees from overviews;
+
+-- Events
+drop table if exists dato.lookup.event;
+create table dato.lookup.event (
+	company_id integer references dato.lookup.company(id),
+	start_symbol varchar(10) not null,
+	end_symbol varchar(10) not null,
+	composite_figi char(12),
+	cik char(10),
+	date date not null,
+	type varchar(20) not null
+);
+
+-- Splits
+drop table if exists dato.lookup.split;
+create table dato.lookup.split (
+	company_id integer references dato.lookup.company(id),
+	date date not null,
+	split_from real not null,
+	split_to real not null
+);

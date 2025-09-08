@@ -1,0 +1,35 @@
+{
+	"folders": {},
+	"connections": {
+		"duckdb_jdbc-198c9c981c8-65f9c4d811d17923": {
+			"provider": "generic",
+			"driver": "duckdb_jdbc",
+			"name": "polygon_clean.db",
+			"save-password": true,
+			"configuration": {
+				"database": "/Users/jkarrer/devjon/etl/polygon/polygon_clean.db",
+				"url": "jdbc:duckdb:/Users/jkarrer/devjon/etl/polygon/polygon_clean.db",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"auth-model": "native"
+			}
+		}
+	},
+	"connection-types": {
+		"dev": {
+			"name": "Development",
+			"color": "255,255,255",
+			"description": "Regular development database",
+			"auto-commit": true,
+			"confirm-execute": false,
+			"confirm-data-change": false,
+			"smart-commit": false,
+			"smart-commit-recover": true,
+			"auto-close-transactions": true,
+			"close-transactions-period": 1800,
+			"auto-close-connections": true,
+			"close-connections-period": 14400
+		}
+	}
+}

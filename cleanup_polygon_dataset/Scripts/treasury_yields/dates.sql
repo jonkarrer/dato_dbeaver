@@ -1,0 +1,3 @@
+ALTER TABLE treasury_yields
+ALTER COLUMN date SET DATA TYPE DATE
+USING CAST(date AS DATE);
